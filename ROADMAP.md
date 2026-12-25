@@ -13,6 +13,7 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
 - [ ] **Etap 2: Konfiguracja skilli, agentów i warsztatu testowego**
   - Dobór i konfiguracja skilli oraz agentów wspierających implementację i testowanie aplikacji.
   - Ustalenie reguł projektu, workflow do review kodu i pisania testów (Jest).
+  - Konfiguracja ESLint (linter TypeScript/NestJS w monorepo, spójny z Prettier).
   - *Czego się nauczysz:* projektowanie workflow z agentami AI oraz budowanie testowalnej architektury (TDD / testy jednostkowe i integracyjne).
 
 - [ ] **Etap 3: Setup bazy danych (PostgreSQL + Prisma)**
