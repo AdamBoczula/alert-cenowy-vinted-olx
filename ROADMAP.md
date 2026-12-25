@@ -4,7 +4,7 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
 
 ---
 
-- [ ] **Etap 1: Setup środowiska, monorepo i inicjalizacja NestJS**
+- [x] **Etap 1: Setup środowiska, monorepo i inicjalizacja NestJS**
   - Dyskusja struktury monorepo (np. npm workspaces / pnpm / proste foldery `apps/` + `packages/`).
   - Inicjalizacja repozytorium Git, podstawowy `.gitignore` i konfiguracja środowiska.
   - Inicjalizacja czystej aplikacji NestJS, linter/formatter i pierwszy prosty endpoint (np. `/health`).
