@@ -1,0 +1,18 @@
+{
+  "name": "alert-cenowy-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepo dla projektu Alert Cenowy (OLX & Vinted)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=@alert-cenowy/shared run build",
+    "build:api": "npm --workspace=@alert-cenowy/api run build",
+    "build": "npm run build:shared && npm run build:api",
+    "dev:api": "npm run build:shared && npm --workspace=@alert-cenowy/api run start:dev",
+    "test:api": "npm run build:shared && npm --workspace=@alert-cenowy/api test",
+    "format": "prettier --write \"apps/**/*.{ts,js,json}\" \"packages/**/*.{ts,js,json}\""
+  }
+}
