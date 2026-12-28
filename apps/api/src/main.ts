@@ -10,4 +10,4 @@ async function bootstrap() {
   console.log(`Alert Cenowy API działa na http://localhost:${port}/api/health`);
 }
 
-bootstrap();
+void bootstrap();

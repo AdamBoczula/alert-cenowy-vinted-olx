@@ -1,0 +1,21 @@
+project: alert-cenowy-vinted-olx
+description: Self-hosted agregat ogłoszeń z OLX i Vinted z klasyfikacją AI (Gemini Decisions)
+
+architecture:
+  backend: modular-monolith (NestJS, apps/api/src/modules/<domain>)
+  frontend: separate-app (apps/web, planned)
+  shared: packages/shared
+
+workflow:
+  spec_driven: openspec
+  approval_gate: after_planning
+  max_review_cycles: 3
+  guardrails_command: npm run guardrails
+  test_evidence_dir: test-evidence
+  future_checks:
+    - coderabbit
+
+paths:
+  specs: openspec/specs
+  changes: openspec/changes
+  archive: openspec/changes/archive

@@ -10,11 +10,12 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
   - Inicjalizacja czystej aplikacji NestJS, linter/formatter i pierwszy prosty endpoint (np. `/health`).
   - *Czego się nauczysz:* organizacja monorepo w TypeScript, architektura modułowa NestJS (Moduły, Kontrolery, Serwisy, Dependency Injection).
 
-- [ ] **Etap 2: Konfiguracja skilli, agentów i warsztatu testowego**
-  - Dobór i konfiguracja skilli oraz agentów wspierających implementację i testowanie aplikacji.
-  - Ustalenie reguł projektu, workflow do review kodu i pisania testów (Jest).
-  - Konfiguracja ESLint (linter TypeScript/NestJS w monorepo, spójny z Prettier).
-  - *Czego się nauczysz:* projektowanie workflow z agentami AI oraz budowanie testowalnej architektury (TDD / testy jednostkowe i integracyjne).
+- [x] **Etap 2: Konfiguracja skilli, agentów i warsztatu testowego**
+  - Zespół multi-agentowy w repozytorium (`.agents/plugins/alert-cenowy-team/`): `business-analyst`, `architect`, `senior-developer`, `backend-implementer`, `frontend-implementer`, `automation-tester`, `qa-engineer`, `code-reviewer` + Koordynator (`sdlc-coordinator`).
+  - Podejście **OpenSpec** (`openspec/` + skill `openspec-workflow`), pętla review (max 3 cykle), bramka akceptacji po fazie planowania oraz `AGENTS.md`.
+  - Warsztat testowy: **Jest** (unit w `packages/shared` i `apps/api` + coverage + Supertest API E2E) oraz **Playwright** (`e2e/` + Chromium + dowody QA w `test-evidence/`).
+  - Konfiguracja **ESLint 9** (flat config, spójny z Prettierem) oraz wspólna bramka jakości `npm run guardrails`.
+  - *Czego się nauczysz:* projektowanie workflow z agentami AI (SDD / OpenSpec) oraz budowanie testowalnej architektury (TDD / UT / API E2E / Playwright E2E).
 
 - [ ] **Etap 3: Setup bazy danych (PostgreSQL + Prisma)**
   - Konfiguracja bazy PostgreSQL (lokalnie lub w Dockerze).

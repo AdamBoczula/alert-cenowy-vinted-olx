@@ -12,7 +12,28 @@
     "build:api": "npm --workspace=@alert-cenowy/api run build",
     "build": "npm run build:shared && npm run build:api",
     "dev:api": "npm run build:shared && npm --workspace=@alert-cenowy/api run start:dev",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"apps/**/*.{ts,js,json}\" \"packages/**/*.{ts,js,json}\" \"e2e/**/*.{ts,js}\" \"playwright.config.ts\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,js,json}\" \"packages/**/*.{ts,js,json}\" \"e2e/**/*.{ts,js}\" \"playwright.config.ts\"",
+    "test:shared": "npm --workspace=@alert-cenowy/shared test",
     "test:api": "npm run build:shared && npm --workspace=@alert-cenowy/api test",
-    "format": "prettier --write \"apps/**/*.{ts,js,json}\" \"packages/**/*.{ts,js,json}\""
+    "test:unit": "npm run test:shared && npm run test:api",
+    "test:cov": "npm run build:shared && npm --workspace=@alert-cenowy/api run test:cov",
+    "test:e2e:api": "npm run build:shared && npm --workspace=@alert-cenowy/api run test:e2e",
+    "test:e2e:pw": "npm run build && playwright test",
+    "test:e2e": "npm run test:e2e:api && npm run test:e2e:pw",
+    "test": "npm run test:unit",
+    "audit": "npm audit --audit-level=high && npm audit --omit=dev --audit-level=moderate",
+    "guardrails": "npm run lint && npm run format:check && npm run audit && npm run build && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.1",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript-eslint": "^8.77.0"
   }
 }
