@@ -9,6 +9,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/node_modules/**',
       '**/coverage/**',
+      '**/src/generated/**',
       'playwright-report/**',
       'test-results/**',
       'blob-report/**',
@@ -38,7 +39,12 @@ export default tseslint.config(
     },
   },
   {
-    files: ['apps/api/test/**/*.ts', 'e2e/**/*.ts', 'playwright.config.ts'],
+    files: [
+      'apps/api/test/**/*.ts',
+      'apps/api/prisma.config.ts',
+      'e2e/**/*.ts',
+      'playwright.config.ts',
+    ],
     extends: [...tseslint.configs.recommended],
     languageOptions: {
       globals: {

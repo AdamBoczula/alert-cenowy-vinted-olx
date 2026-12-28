@@ -15,3 +15,12 @@ export interface HealthResponse {
   timestamp: string;
   uptimeSeconds: number;
 }
+
+export type DatabaseStatus = 'up' | 'down';
+
+export interface ReadinessResponse {
+  status: 'ok' | 'error';
+  service: string;
+  timestamp: string;
+  database: DatabaseStatus;
+}

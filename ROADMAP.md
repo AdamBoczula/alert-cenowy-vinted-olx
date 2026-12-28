@@ -17,7 +17,7 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
   - Konfiguracja **ESLint 9** (flat config, spójny z Prettierem) oraz wspólna bramka jakości `npm run guardrails`.
   - *Czego się nauczysz:* projektowanie workflow z agentami AI (SDD / OpenSpec) oraz budowanie testowalnej architektury (TDD / UT / API E2E / Playwright E2E).
 
-- [ ] **Etap 3: Setup bazy danych (PostgreSQL + Prisma)**
+- [x] **Etap 3: Setup bazy danych (PostgreSQL + Prisma)**
   - Konfiguracja bazy PostgreSQL (lokalnie lub w Dockerze).
   - Inicjalizacja Prisma ORM, pierwsze modele danych, migracje oraz `PrismaService` w NestJS.
   - *Czego się nauczysz:* modelowanie relacyjne, migracje bazy danych i praca z ORM w NestJS.

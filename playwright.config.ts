@@ -24,5 +24,9 @@ export default defineConfig({
     url: `${BASE_URL}/api/health`,
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
+    env: {
+      ...process.env,
+      PORT: String(PORT),
+    },
   },
 });

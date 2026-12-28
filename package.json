@@ -12,15 +12,20 @@
     "build:api": "npm --workspace=@alert-cenowy/api run build",
     "build": "npm run build:shared && npm run build:api",
     "dev:api": "npm run build:shared && npm --workspace=@alert-cenowy/api run start:dev",
+    "db:up": "docker compose up -d postgres --wait",
+    "db:down": "docker compose down",
+    "prisma:generate": "npm --workspace=@alert-cenowy/api run prisma:generate",
+    "prisma:migrate:dev": "npm --workspace=@alert-cenowy/api run prisma:migrate:dev",
+    "prisma:migrate:deploy": "npm --workspace=@alert-cenowy/api run prisma:migrate:deploy",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"apps/**/*.{ts,js,json}\" \"packages/**/*.{ts,js,json}\" \"e2e/**/*.{ts,js}\" \"playwright.config.ts\"",
     "format:check": "prettier --check \"apps/**/*.{ts,js,json}\" \"packages/**/*.{ts,js,json}\" \"e2e/**/*.{ts,js}\" \"playwright.config.ts\"",
     "test:shared": "npm --workspace=@alert-cenowy/shared test",
-    "test:api": "npm run build:shared && npm --workspace=@alert-cenowy/api test",
+    "test:api": "npm run build:shared && npm run prisma:generate && npm --workspace=@alert-cenowy/api test",
     "test:unit": "npm run test:shared && npm run test:api",
     "test:cov": "npm run build:shared && npm --workspace=@alert-cenowy/api run test:cov",
-    "test:e2e:api": "npm run build:shared && npm --workspace=@alert-cenowy/api run test:e2e",
+    "test:e2e:api": "npm run build:shared && npm run prisma:generate && npm --workspace=@alert-cenowy/api run test:e2e",
     "test:e2e:pw": "npm run build && playwright test",
     "test:e2e": "npm run test:e2e:api && npm run test:e2e:pw",
     "test": "npm run test:unit",
@@ -35,5 +40,9 @@
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "effect": "3.22.6",
+    "mysql2": "3.27.0"
   }
 }
