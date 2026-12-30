@@ -1,0 +1,113 @@
+{
+  "common": {
+    "appName": "Alert Cenowy",
+    "appShortLogo": "AC",
+    "emailLabel": "Adres e-mail",
+    "passwordLabel": "Hasło",
+    "confirmPasswordLabel": "Potwierdź hasło",
+    "logout": "Wyloguj",
+    "retry": "Spróbuj ponownie",
+    "accountNavLabel": "Nawigacja konta",
+    "emDash": "—"
+  },
+  "auth": {
+    "login": {
+      "title": "Zaloguj się",
+      "subtitle": "Zaloguj się, aby przejść do panelu monitorowania ogłoszeń.",
+      "submit": "Zaloguj się",
+      "noAccount": "Nie masz jeszcze konta?",
+      "registerLink": "Zarejestruj się"
+    },
+    "register": {
+      "title": "Utwórz konto",
+      "subtitle": "Załóż konto, aby przygotować swoje przyszłe alerty cenowe OLX i Vinted.",
+      "passwordHint": "Od {{min}} do {{max}} znaków.",
+      "submit": "Utwórz konto",
+      "hasAccount": "Masz już konto?",
+      "loginLink": "Zaloguj się"
+    },
+    "validation": {
+      "emailRequired": "Adres e-mail jest wymagany.",
+      "emailMaxLength": "Adres e-mail może mieć maksymalnie {{max}} znaków.",
+      "emailInvalid": "Podaj poprawny adres e-mail.",
+      "passwordRequired": "Hasło jest wymagane.",
+      "passwordMinLength": "Hasło musi mieć co najmniej {{min}} znaków.",
+      "passwordMaxLength": "Hasło może mieć maksymalnie {{max}} znaków.",
+      "confirmPasswordRequired": "Potwierdź hasło.",
+      "passwordsMismatch": "Hasła nie są identyczne."
+    },
+    "session": {
+      "checking": "Sprawdzanie sesji...",
+      "bootstrapWarning": "Nie udało się sprawdzić aktywnej sesji. Serwer może być chwilowo niedostępny."
+    }
+  },
+  "dashboard": {
+    "title": "Panel użytkownika",
+    "subtitle": "Przegląd konta, stanu usług backendowych oraz nadchodzących funkcji Alertu Cenowego.",
+    "profileTitle": "Twój profil",
+    "profileLoading": "Ładowanie danych konta...",
+    "createdAtLabel": "Data utworzenia konta",
+    "infrastructureSectionLabel": "Status infrastruktury",
+    "watchersSectionLabel": "Alerty cenowe"
+  },
+  "health": {
+    "title": "Status API i bazy danych",
+    "subtitle": "Aktualny stan usług backendowych oraz połączenia z PostgreSQL.",
+    "refresh": "Odśwież status",
+    "checkingMessage": "Trwa sprawdzanie dostępności API i bazy danych...",
+    "offlineAlert": "Brak połączenia z API (offline). Pozostała część panelu pozostaje dostępna.",
+    "degradedAlert": "API działa, ale baza danych PostgreSQL jest niedostępna (degraded).",
+    "status": {
+      "checking": "Sprawdzanie...",
+      "ok": "OK — system sprawny",
+      "degraded": "Zdegradowany (degraded)",
+      "offline": "Offline — brak połączenia"
+    },
+    "metrics": {
+      "apiProcess": "Proces API",
+      "apiOk": "Działa (OK)",
+      "apiOffline": "Niedostępny (offline)",
+      "database": "Baza PostgreSQL",
+      "dbUp": "Połączona (up)",
+      "dbDown": "Niedostępna (down)",
+      "dbUnknown": "Nieznany",
+      "uptime": "Czas działania API",
+      "lastChecked": "Ostatnie sprawdzenie"
+    }
+  },
+  "watchers": {
+    "title": "Twoje alerty / Watchers — wkrótce",
+    "descriptionBefore": "Moduł konfiguracji i zarządzania alertami cenowymi powstanie w",
+    "stageHighlight": "Etapie 5",
+    "descriptionAfter": ". W tym miejscu utworzysz reguły monitorowania nowych ogłoszeń oraz zmian cen w serwisach OLX i Vinted.",
+    "badge": "Etap 5 — wkrótce"
+  },
+  "notFound": {
+    "eyebrow": "Błąd 404",
+    "title": "Nie znaleziono strony",
+    "description": "Sprawdź poprawność adresu lub wróć do bezpiecznej sekcji aplikacji.",
+    "backToDashboard": "Wróć do panelu głównego",
+    "backToLogin": "Przejdź do logowania"
+  },
+  "errors": {
+    "network": "Nie udało się połączyć z serwerem. Sprawdź połączenie i spróbuj ponownie.",
+    "healthOffline": "Brak połączenia z API (offline).",
+    "healthDegraded": "API działa, ale baza danych PostgreSQL jest niedostępna (degraded).",
+    "server": "Wystąpił błąd serwera. Spróbuj ponownie za chwilę.",
+    "badRequest": "Sprawdź poprawność wprowadzonych danych.",
+    "loginUnauthorized": "Nieprawidłowy adres e-mail lub hasło.",
+    "registerConflict": "Konto z podanym adresem e-mail już istnieje.",
+    "unauthorized": "Sesja wygasła lub brak uprawnień. Zaloguj się ponownie.",
+    "unexpected": "Wystąpił nieoczekiwany błąd podczas komunikacji z serwerem.",
+    "invalidRefreshResponse": "Nieprawidłowa odpowiedź serwera podczas odświeżania sesji.",
+    "validation": {
+      "emailInvalid": "Podaj poprawny adres e-mail.",
+      "emailTooLong": "Adres e-mail jest zbyt długi.",
+      "emailRequired": "Adres e-mail jest wymagany.",
+      "passwordTooShort": "Hasło jest zbyt krótkie.",
+      "passwordTooLong": "Hasło jest zbyt długie.",
+      "passwordRequired": "Hasło jest wymagane.",
+      "unsupportedField": "Formularz zawiera nieobsługiwane pole."
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import {
+  type ApiErrorResponse,
   AUTH_EMAIL_MAX_LENGTH,
   AUTH_PASSWORD_MAX_LENGTH,
   AUTH_PASSWORD_MIN_LENGTH,
@@ -77,5 +78,22 @@ describe('auth re-exports', () => {
 
     expect(response.user.email).toBe(user.email);
     expect(register.email).toBe(login.email);
+  });
+});
+
+describe('api-error re-exports', () => {
+  it('re-exports ApiErrorResponse contract type from package root', () => {
+    const singleError: ApiErrorResponse = {
+      statusCode: 401,
+      message: 'Invalid credentials',
+      error: 'Unauthorized',
+    };
+    const listError: ApiErrorResponse = {
+      statusCode: 400,
+      message: ['email must be an email'],
+    };
+
+    expect(singleError.statusCode).toBe(401);
+    expect(listError.message).toEqual(['email must be an email']);
   });
 });

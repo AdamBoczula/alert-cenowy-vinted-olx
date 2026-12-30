@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import type { ApiErrorResponse } from '@alert-cenowy/shared';
 
-export class ApiErrorResponseDto {
+export class ApiErrorResponseDto implements ApiErrorResponse {
   @ApiProperty({
     type: Number,
     description: 'HTTP error status code',

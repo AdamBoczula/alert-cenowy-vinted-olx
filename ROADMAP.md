@@ -32,10 +32,10 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
   - Konfiguracja i podpięcie **serwera MCP do DBeavera** (przeglądanie schematu i danych lokalnego PostgreSQL z poziomu narzędzi AI/DBeavera).
   - *Czego się nauczysz:* dokumentowanie REST API w OpenAPI/Swagger w NestJS oraz konfiguracja i praca z bazą przez MCP.
 
-- [ ] **Etap 4.6 (mini-etap): Wybór stosu i inicjalizacja aplikacji frontendowej (`apps/web/`)**
-  - Dyskusja i wybór stosu technologicznego frontendu (framework/biblioteka, routing, zarządzanie stanem, klient HTTP z obsługą `Bearer` JWT i `HttpOnly` cookie, Tailwind CSS + TypeScript).
-  - Inicjalizacja oddzielnego modułu/aplikacji frontendowej (`apps/web/`) w monorepo ze współdzieleniem typów z `@alert-cenowy/shared`, konfiguracją ESLint/Prettier/testów i podpięciem do `npm run guardrails` oraz podstawowym połączeniem z API (np. logowanie/rejestracja lub ekran statusu).
-  - *Czego się nauczysz:* dobór stosu frontendowego pod potrzeby projektu, organizacja oddzielnego frontendu w monorepo i integracja z REST API (CORS + `HttpOnly` cookie + JWT).
+- [x] **Etap 4.6 (mini-etap): Wybór stosu i inicjalizacja aplikacji frontendowej (`apps/web/`)**
+  - Dyskusja i wybór stosu technologicznego frontendu (React 19 + Vite + TypeScript, Tailwind CSS v4, React Router v8, TanStack Query, TanStack Form, `i18next` / `react-i18next`, Vitest + RTL + `jsdom`, Playwright E2E).
+  - Inicjalizacja oddzielnej aplikacji frontendowej (`apps/web/`) w monorepo ze współdzieleniem typów z `@alert-cenowy/shared` (dualny build CJS+ESM), `apiClient` z *single-flight refresh* i `sessionEpoch`, `AuthProvider` w pamięci RAM, proxy `/api` w Vite, podpięciem do `npm run guardrails` oraz pełnym MVP ekranów (`/login`, `/register`, Dashboard `/` z `/api/auth/me`, statusem `/api/health` + `/ready`, placeholderem *Watchers* i `404`).
+  - *Czego się nauczysz:* dobór stosu frontendowego pod potrzeby projektu, organizacja oddzielnego frontendu w monorepo i integracja z REST API (same-origin proxy + `HttpOnly` cookie + JWT).
 
 - [ ] **Etap 5: Kontekst użytkownika i konfiguracja alertów (Watchers)**
   - CRUD wyszukiwań przypisanych do zalogowanego użytkownika (fraza + cena min/max lub gotowy link OLX/Vinted + tekstowe wymagania dla AI + progi pewności i przełącznik zdjęć).
@@ -57,6 +57,11 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
   - Integracja z `gemini-decision-2` (3 pytania `noul`, podział na kubełki: *Pasuje* / *Do sprawdzenia* / *Odrzucone*, tryb fallback bez klucza API).
   - Prosty frontend w Tailwind CSS do przeglądania wyników i ręcznego uruchamiania „Sprawdź”.
   - *Czego się nauczysz:* produkcyjna integracja z AI SDK, kontrola współbieżności i projektowanie pipeline'u przetwarzania danych.
+
+- [ ] **Etap 8.5 (opcjonalny): Asystent Okazji (AgenticUI / AG-UI)**
+  - Eksperymentalny panel boczny AI (protokół **AG-UI** + **CopilotKit** lub **Assistant-UI**) jako uzupełnienie głównego dashboardu po wdrożeniu ofert i klasyfikacji AI.
+  - Tworzenie reguł `Watchers` z opisu w języku naturalnym z potwierdzeniem *Human-in-the-loop*, porównywanie ofert z kubełka *Pasuje* oraz szkicowanie pytań do sprzedawcy.
+  - *Czego się nauczysz:* protokół AG-UI, streaming kroków agenta, *tool calls* oraz wzorce *Generative UI* i *Human-in-the-loop* w React.
 
 - [ ] **Etap 9: Alerty cenowe i powiadomienia na telefon**
   - Harmonogram automatycznego sprawdzania (cron / kolejki zadań).
