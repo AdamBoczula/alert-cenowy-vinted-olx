@@ -27,6 +27,15 @@ export default defineConfig({
     env: {
       ...process.env,
       PORT: String(PORT),
+      JWT_ACCESS_SECRET:
+        process.env.JWT_ACCESS_SECRET ??
+        'test-only-e2e-access-secret-do-not-use-in-prod-32chars',
+      JWT_REFRESH_SECRET:
+        process.env.JWT_REFRESH_SECRET ??
+        'test-only-e2e-refresh-secret-do-not-use-in-prod-32chars',
+      AUTH_COOKIE_SECURE: process.env.AUTH_COOKIE_SECURE ?? 'false',
+      CORS_ORIGIN: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
+      SWAGGER_ENABLED: process.env.SWAGGER_ENABLED ?? 'true',
     },
   },
 });

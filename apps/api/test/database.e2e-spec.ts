@@ -248,11 +248,253 @@ describe('Database schema and integrity (e2e)', () => {
 
     expect(tableNames).toContain('users');
     expect(tableNames).toContain('watchers');
+    expect(tableNames).toContain('refresh_tokens');
     expect(tableNames).toContain('_prisma_migrations');
 
     expect(tableNames).not.toContain('Listing');
     expect(tableNames).not.toContain('listings');
     expect(tableNames).not.toContain('PriceHistory');
     expect(tableNames).not.toContain('price_history');
+  });
+
+  describe('RefreshToken model and constraints (REQ-DB-07)', () => {
+    function uniqueTokenHash(prefix = 'hash'): string {
+      return `${prefix}-${randomUUID()}-${randomUUID()}`.slice(0, 64);
+    }
+
+    function futureDate(hoursAhead = 24): Date {
+      return new Date(Date.now() + hoursAhead * 60 * 60 * 1000);
+    }
+
+    it('stores multiple refresh tokens for one User with revokedAt=null by default', async () => {
+      const user = await createTestUser('rt-multi');
+
+      const token1 = await prisma.refreshToken.create({
+        data: {
+          userId: user.id,
+          tokenHash: uniqueTokenHash('rt1'),
+          expiresAt: futureDate(24),
+        },
+      });
+      const token2 = await prisma.refreshToken.create({
+        data: {
+          userId: user.id,
+          tokenHash: uniqueTokenHash('rt2'),
+          expiresAt: futureDate(48),
+        },
+      });
+
+      expect(token1.id).toMatch(UUID_REGEX);
+      expect(token1.revokedAt).toBeNull();
+      expect(token1.replacedById).toBeNull();
+      expect(token1.createdAt).toBeInstanceOf(Date);
+
+      expect(token2.id).toMatch(UUID_REGEX);
+      expect(token2.revokedAt).toBeNull();
+      expect(token2.replacedById).toBeNull();
+      expect(token2.createdAt).toBeInstanceOf(Date);
+
+      const userWithTokens = await prisma.user.findUnique({
+        where: { id: user.id },
+        include: { refreshTokens: true },
+      });
+
+      expect(userWithTokens?.refreshTokens).toHaveLength(2);
+    });
+
+    it('rejects duplicate tokenHash with Prisma P2002 and keeps original record', async () => {
+      const user = await createTestUser('rt-dup');
+      const tokenHash = uniqueTokenHash('dup');
+
+      const original = await prisma.refreshToken.create({
+        data: {
+          userId: user.id,
+          tokenHash,
+          expiresAt: futureDate(24),
+        },
+      });
+
+      let caughtError: unknown;
+      try {
+        await prisma.refreshToken.create({
+          data: {
+            userId: user.id,
+            tokenHash,
+            expiresAt: futureDate(48),
+          },
+        });
+      } catch (error) {
+        caughtError = error;
+      }
+
+      expect(caughtError).toBeInstanceOf(Prisma.PrismaClientKnownRequestError);
+      expect((caughtError as Prisma.PrismaClientKnownRequestError).code).toBe(
+        'P2002',
+      );
+
+      const persisted = await prisma.refreshToken.findUnique({
+        where: { tokenHash },
+      });
+      expect(persisted?.id).toBe(original.id);
+    });
+
+    it('rejects RefreshToken for non-existent userId with Prisma P2003 and leaves no orphan', async () => {
+      const missingUserId = randomUUID();
+
+      let caughtError: unknown;
+      try {
+        await prisma.refreshToken.create({
+          data: {
+            userId: missingUserId,
+            tokenHash: uniqueTokenHash('orphan'),
+            expiresAt: futureDate(24),
+          },
+        });
+      } catch (error) {
+        caughtError = error;
+      }
+
+      expect(caughtError).toBeInstanceOf(Prisma.PrismaClientKnownRequestError);
+      expect((caughtError as Prisma.PrismaClientKnownRequestError).code).toBe(
+        'P2003',
+      );
+
+      const orphanCount = await prisma.refreshToken.count({
+        where: { userId: missingUserId },
+      });
+      expect(orphanCount).toBe(0);
+    });
+
+    it('cascades RefreshToken deletion for User A without affecting User B', async () => {
+      const userA = await createTestUser('rt-cascade-a');
+      const userB = await createTestUser('rt-cascade-b');
+      const userBHash = uniqueTokenHash('keep');
+
+      await prisma.refreshToken.createMany({
+        data: [
+          {
+            userId: userA.id,
+            tokenHash: uniqueTokenHash('del1'),
+            expiresAt: futureDate(24),
+          },
+          {
+            userId: userA.id,
+            tokenHash: uniqueTokenHash('del2'),
+            expiresAt: futureDate(24),
+          },
+          {
+            userId: userB.id,
+            tokenHash: userBHash,
+            expiresAt: futureDate(24),
+          },
+        ],
+      });
+
+      await prisma.user.delete({ where: { id: userA.id } });
+
+      const userATokenCount = await prisma.refreshToken.count({
+        where: { userId: userA.id },
+      });
+      const userBTokens = await prisma.refreshToken.findMany({
+        where: { userId: userB.id },
+      });
+
+      expect(userATokenCount).toBe(0);
+      expect(userBTokens).toHaveLength(1);
+      expect(userBTokens[0]?.tokenHash).toBe(userBHash);
+    });
+
+    it('marks rotation with revokedAt and replacedById, enforces unique replacedById, and sets null on successor delete', async () => {
+      const user = await createTestUser('rt-rotate');
+
+      const token1 = await prisma.refreshToken.create({
+        data: {
+          userId: user.id,
+          tokenHash: uniqueTokenHash('rot1'),
+          expiresAt: futureDate(24),
+        },
+      });
+      const token2 = await prisma.refreshToken.create({
+        data: {
+          userId: user.id,
+          tokenHash: uniqueTokenHash('rot2'),
+          expiresAt: futureDate(48),
+        },
+      });
+      const token3 = await prisma.refreshToken.create({
+        data: {
+          userId: user.id,
+          tokenHash: uniqueTokenHash('rot3'),
+          expiresAt: futureDate(48),
+        },
+      });
+
+      const revokedAt = new Date();
+      const rotated = await prisma.refreshToken.update({
+        where: { id: token1.id },
+        data: {
+          revokedAt,
+          replacedById: token2.id,
+        },
+      });
+
+      expect(rotated.revokedAt).toEqual(revokedAt);
+      expect(rotated.replacedById).toBe(token2.id);
+
+      let uniqueError: unknown;
+      try {
+        await prisma.refreshToken.update({
+          where: { id: token3.id },
+          data: {
+            revokedAt,
+            replacedById: token2.id,
+          },
+        });
+      } catch (error) {
+        uniqueError = error;
+      }
+
+      expect(uniqueError).toBeInstanceOf(Prisma.PrismaClientKnownRequestError);
+      expect((uniqueError as Prisma.PrismaClientKnownRequestError).code).toBe(
+        'P2002',
+      );
+
+      await prisma.refreshToken.delete({ where: { id: token2.id } });
+
+      const afterSuccessorDelete = await prisma.refreshToken.findUnique({
+        where: { id: token1.id },
+      });
+      expect(afterSuccessorDelete).not.toBeNull();
+      expect(afterSuccessorDelete?.revokedAt).toEqual(revokedAt);
+      expect(afterSuccessorDelete?.replacedById).toBeNull();
+    });
+
+    it('has indexes covering user_id, revoked_at, and expires_at on refresh_tokens', async () => {
+      const indexes = await prisma.$queryRaw<Array<{ indexdef: string }>>`
+        SELECT indexdef
+        FROM pg_indexes
+        WHERE schemaname = 'public'
+          AND tablename = 'refresh_tokens'
+      `;
+
+      const defs = indexes.map((row) => row.indexdef);
+
+      expect(
+        defs.some(
+          (def) =>
+            def.includes('(user_id, revoked_at)') ||
+            def.includes('(user_id,revoked_at)'),
+        ),
+      ).toBe(true);
+      expect(
+        defs.some(
+          (def) =>
+            def.includes('(user_id, expires_at)') ||
+            def.includes('(user_id,expires_at)'),
+        ),
+      ).toBe(true);
+      expect(defs.some((def) => def.includes('(token_hash)'))).toBe(true);
+      expect(defs.some((def) => def.includes('(replaced_by_id)'))).toBe(true);
+    });
   });
 });

@@ -27,6 +27,16 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
   - Wydawanie i weryfikacja tokenów JWT (access / refresh), `AuthGuard` i własny dekorator `@CurrentUser()`.
   - *Czego się nauczysz:* bezpieczeństwo API, mechanizm JWT, Guardy i dekoratory w NestJS.
 
+- [x] **Etap 4.5 (mini-etap): Dokumentacja Swagger (OpenAPI) i podpięcie MCP do DBeavera**
+  - Konfiguracja **Swagger UI** (`@nestjs/swagger`, `/api/docs`) dla obecnych endpointów (`health`, `auth`) z obsługą `Bearer` JWT i testowaniem `HttpOnly` cookie z poziomu przeglądarki.
+  - Konfiguracja i podpięcie **serwera MCP do DBeavera** (przeglądanie schematu i danych lokalnego PostgreSQL z poziomu narzędzi AI/DBeavera).
+  - *Czego się nauczysz:* dokumentowanie REST API w OpenAPI/Swagger w NestJS oraz konfiguracja i praca z bazą przez MCP.
+
+- [ ] **Etap 4.6 (mini-etap): Wybór stosu i inicjalizacja aplikacji frontendowej (`apps/web/`)**
+  - Dyskusja i wybór stosu technologicznego frontendu (framework/biblioteka, routing, zarządzanie stanem, klient HTTP z obsługą `Bearer` JWT i `HttpOnly` cookie, Tailwind CSS + TypeScript).
+  - Inicjalizacja oddzielnego modułu/aplikacji frontendowej (`apps/web/`) w monorepo ze współdzieleniem typów z `@alert-cenowy/shared`, konfiguracją ESLint/Prettier/testów i podpięciem do `npm run guardrails` oraz podstawowym połączeniem z API (np. logowanie/rejestracja lub ekran statusu).
+  - *Czego się nauczysz:* dobór stosu frontendowego pod potrzeby projektu, organizacja oddzielnego frontendu w monorepo i integracja z REST API (CORS + `HttpOnly` cookie + JWT).
+
 - [ ] **Etap 5: Kontekst użytkownika i konfiguracja alertów (Watchers)**
   - CRUD wyszukiwań przypisanych do zalogowanego użytkownika (fraza + cena min/max lub gotowy link OLX/Vinted + tekstowe wymagania dla AI + progi pewności i przełącznik zdjęć).
   - Walidacja danych wejściowych (DTO + `class-validator`).

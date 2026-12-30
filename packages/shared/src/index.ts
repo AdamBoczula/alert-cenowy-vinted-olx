@@ -24,3 +24,5 @@ export interface ReadinessResponse {
   timestamp: string;
   database: DatabaseStatus;
 }
+
+export * from './auth';

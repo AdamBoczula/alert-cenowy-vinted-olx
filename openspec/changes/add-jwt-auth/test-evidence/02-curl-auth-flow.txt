@@ -1,0 +1,348 @@
+QA Exploratory Curl Run (anonymized) - Run UUID: c2b84c4f-7c15-4a10-aacb-4e54cfe0f219
+Target: http://127.0.0.1:3005
+
+=== 1. POST /api/auth/register (User A, email normalization) ===
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=<REDACTED_COOKIE>; Max-Age=604799; Path=/api/auth; Expires=Tue, 05 Jan 2027 06:24:16 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 545
+ETag: W/"221-nBTt9PWeF+3mvlzIuMZ705aZC98"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"user":{"id":"ae19400f-47ea-425b-a7ba-da662f08e25e","email":"qa-user-a-c2b84c4f-7c15-4a10-aacb-4e54cfe0f219@example.local","createdAt":"2026-12-29T06:24:16.018Z"},"accessToken":"<REDACTED_JWT>"}
+Checks: status=201, normalizedEmail=qa-user-a-c2b84c4f-7c15-4a10-aacb-4e54cfe0f219@example.local, refreshTokenInJson=NO, passwordHashInJson=NO
+Access JWT meta: {"alg":"HS256","typ":"JWT","hasSub":true,"type":"access","hasJti":true,"hasIat":true,"hasExp":true,"ttlSeconds":900}
+Refresh JWT meta: {"alg":"HS256","typ":"JWT","hasSub":true,"type":"refresh","hasJti":true,"hasIat":true,"hasExp":true,"ttlSeconds":604800}
+
+=== 1b. POST /api/auth/register (User B, same password for salt uniqueness check) ===
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=<REDACTED_COOKIE>; Max-Age=604799; Path=/api/auth; Expires=Tue, 05 Jan 2027 06:24:16 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 545
+ETag: W/"221-bNfoq8hVYixr+d4VYoVBr7xFb7I"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"user":{"id":"7d45f99f-4428-4fda-94fa-d131fc2a4350","email":"qa-user-b-c2b84c4f-7c15-4a10-aacb-4e54cfe0f219@example.local","createdAt":"2026-12-29T06:24:16.380Z"},"accessToken":"<REDACTED_JWT>"}
+Checks: status=201
+
+=== 2a. GET /api/auth/me (valid Bearer A) ===
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 155
+ETag: W/"9b-mzN2WMKnWQnm7BM4DS3nfgdVpEs"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"id":"ae19400f-47ea-425b-a7ba-da662f08e25e","email":"qa-user-a-c2b84c4f-7c15-4a10-aacb-4e54cfe0f219@example.local","createdAt":"2026-12-29T06:24:16.018Z"}
+
+=== 2b. GET /api/auth/me (no Authorization header) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 93
+ETag: W/"5d-n7buweIX1O4RN27Erlqo+W2LJLU"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Missing or invalid authorization header","error":"Unauthorized","statusCode":401}
+
+=== 2c. GET /api/auth/me (refreshToken used as Bearer -> expect 401) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 85
+ETag: W/"55-H6HqpcGPrHqp90Sf0WfLVoGA+Zo"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid or expired access token","error":"Unauthorized","statusCode":401}
+
+=== 3. POST /api/auth/login (User A, Session B) ===
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=<REDACTED_COOKIE>; Max-Age=604799; Path=/api/auth; Expires=Tue, 05 Jan 2027 06:24:16 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 545
+ETag: W/"221-qimWjocoxIqtV9dbMHGtPSz2v04"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"user":{"id":"ae19400f-47ea-425b-a7ba-da662f08e25e","email":"qa-user-a-c2b84c4f-7c15-4a10-aacb-4e54cfe0f219@example.local","createdAt":"2026-12-29T06:24:16.018Z"},"accessToken":"<REDACTED_JWT>"}
+Checks: status=200, refreshTokenInJson=NO, differentFromSessionA=YES
+
+=== 4a. POST /api/auth/refresh (Session A rotation, empty body) ===
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=<REDACTED_COOKIE>; Max-Age=604799; Path=/api/auth; Expires=Tue, 05 Jan 2027 06:24:16 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 545
+ETag: W/"221-/lySmb4awjtPGXo0DQTWKsjtlxk"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"user":{"id":"ae19400f-47ea-425b-a7ba-da662f08e25e","email":"qa-user-a-c2b84c4f-7c15-4a10-aacb-4e54cfe0f219@example.local","createdAt":"2026-12-29T06:24:16.018Z"},"accessToken":"<REDACTED_JWT>"}
+Checks: status=200, rotatedCookieChanged=YES
+
+=== 4b. POST /api/auth/refresh (no cookie, refreshToken in JSON body -> expect 401 + clear cookie) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=; Path=/api/auth; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+ETag: W/"56-ixJmjk3ivZW6wdntTK4krR+p9vU"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid or expired refresh token","error":"Unauthorized","statusCode":401}
+
+=== 5a. POST /api/auth/refresh (reuse old Session A cookie -> expect 401 + clear cookie) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=; Path=/api/auth; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+ETag: W/"56-ixJmjk3ivZW6wdntTK4krR+p9vU"
+Date: Tue, 29 Dec 2026 06:24:16 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid or expired refresh token","error":"Unauthorized","statusCode":401}
+
+=== 5b. POST /api/auth/refresh (new Session A after reuse -> expect 401 + clear cookie) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=; Path=/api/auth; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+ETag: W/"56-ixJmjk3ivZW6wdntTK4krR+p9vU"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid or expired refresh token","error":"Unauthorized","statusCode":401}
+
+=== 5c. POST /api/auth/refresh (Session B after reuse -> expect 401 + clear cookie) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=; Path=/api/auth; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+ETag: W/"56-ixJmjk3ivZW6wdntTK4krR+p9vU"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid or expired refresh token","error":"Unauthorized","statusCode":401}
+
+=== 6a. POST /api/auth/login (re-login Session C) ===
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=<REDACTED_COOKIE>; Max-Age=604799; Path=/api/auth; Expires=Tue, 05 Jan 2027 06:24:17 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 545
+ETag: W/"221-QfTXprfcFiQwu/TGrImSTMBCJyg"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"user":{"id":"ae19400f-47ea-425b-a7ba-da662f08e25e","email":"qa-user-a-c2b84c4f-7c15-4a10-aacb-4e54cfe0f219@example.local","createdAt":"2026-12-29T06:24:16.018Z"},"accessToken":"<REDACTED_JWT>"}
+
+=== 6b. POST /api/auth/logout (Session C -> expect 204 + clear cookie) ===
+HTTP/1.1 204 No Content
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=; Path=/api/auth; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+(empty body)
+
+=== 6c. POST /api/auth/refresh (after logout -> expect 401 + clear cookie) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=; Path=/api/auth; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+ETag: W/"56-ixJmjk3ivZW6wdntTK4krR+p9vU"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid or expired refresh token","error":"Unauthorized","statusCode":401}
+
+=== 7a. POST /api/auth/register (unknown field 'role' -> expect 400) ===
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 85
+ETag: W/"55-o1EJfqPrWZqjtn6xeQwPRO6hwIM"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":["property role should not exist"],"error":"Bad Request","statusCode":400}
+
+=== 7b. POST /api/auth/register (password < 8 chars -> expect 400) ===
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 108
+ETag: W/"6c-uKPJtUKomS7XXjwztpmLkNDCU2A"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":["password must be longer than or equal to 8 characters"],"error":"Bad Request","statusCode":400}
+
+=== 7c. POST /api/auth/register (duplicate email -> expect 409) ===
+HTTP/1.1 409 Conflict
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 91
+ETag: W/"5b-fyDWL1Npr/WqVRf9uWMFQvNXipc"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"An account with this email already exists","error":"Conflict","statusCode":409}
+
+=== 7d. POST /api/auth/login (existing email, wrong password -> expect 401) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 79
+ETag: W/"4f-9E4+VrHwuCO3fvv9JZS1TuLe34s"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid email or password","error":"Unauthorized","statusCode":401}
+
+=== 7e. POST /api/auth/login (nonexistent email -> expect identical 401) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Content-Type: application/json; charset=utf-8
+Content-Length: 79
+ETag: W/"4f-9E4+VrHwuCO3fvv9JZS1TuLe34s"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid email or password","error":"Unauthorized","statusCode":401}
+User enumeration check: statusEqual=YES, bodyEqual=YES
+
+=== 8a. OPTIONS /api/auth/refresh (allowed Origin: http://localhost:5173) ===
+HTTP/1.1 204 No Content
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://localhost:5173
+Vary: Origin, Access-Control-Request-Headers
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE
+Content-Length: 0
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+(empty body)
+
+=== 8b. POST /api/auth/refresh (allowed Origin: http://localhost:5173) ===
+HTTP/1.1 401 Unauthorized
+X-Powered-By: Express
+Access-Control-Allow-Origin: http://localhost:5173
+Vary: Origin
+Access-Control-Allow-Credentials: true
+Set-Cookie: refresh_token=; Path=/api/auth; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; SameSite=Strict
+Content-Type: application/json; charset=utf-8
+Content-Length: 86
+ETag: W/"56-ixJmjk3ivZW6wdntTK4krR+p9vU"
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+{"message":"Invalid or expired refresh token","error":"Unauthorized","statusCode":401}
+
+=== 8c. OPTIONS /api/auth/refresh (disallowed Origin: https://evil.example.com) ===
+HTTP/1.1 204 No Content
+X-Powered-By: Express
+Vary: Origin, Access-Control-Request-Headers
+Access-Control-Allow-Credentials: true
+Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE
+Content-Length: 0
+Date: Tue, 29 Dec 2026 06:24:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+--- BODY ---
+(empty body)
