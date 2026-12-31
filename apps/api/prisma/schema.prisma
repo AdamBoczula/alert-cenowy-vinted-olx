@@ -46,17 +46,21 @@ model RefreshToken {
 }
 
 model Watcher {
-  id        String              @id @default(uuid()) @db.Uuid
-  userId    String              @map("user_id") @db.Uuid
-  name      String
-  platform  MarketplacePlatform
-  query     String?
-  searchUrl String?             @map("search_url")
-  minPrice  Int?                @map("min_price")
-  maxPrice  Int?                @map("max_price")
-  isActive  Boolean             @default(true) @map("is_active")
-  createdAt DateTime            @default(now()) @map("created_at")
-  updatedAt DateTime            @updatedAt @map("updated_at")
+  id                String              @id @default(uuid()) @db.Uuid
+  userId            String              @map("user_id") @db.Uuid
+  name              String
+  platform          MarketplacePlatform
+  query             String?
+  searchUrl         String?             @map("search_url")
+  minPrice          Int?                @map("min_price")
+  maxPrice          Int?                @map("max_price")
+  aiRequirements    String?             @map("ai_requirements")
+  aiMatchThreshold  Int                 @default(75) @map("ai_match_threshold")
+  aiReviewThreshold Int                 @default(45) @map("ai_review_threshold")
+  aiAnalyzeImages   Boolean             @default(false) @map("ai_analyze_images")
+  isActive          Boolean             @default(true) @map("is_active")
+  createdAt         DateTime            @default(now()) @map("created_at")
+  updatedAt         DateTime            @updatedAt @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

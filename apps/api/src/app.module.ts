@@ -4,6 +4,7 @@ import { validateAuthEnv } from './modules/auth/auth.config';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
 import { PrismaModule } from './modules/prisma/prisma.module';
+import { WatchersModule } from './modules/watchers/watchers.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { PrismaModule } from './modules/prisma/prisma.module';
     PrismaModule,
     HealthModule,
     AuthModule,
+    WatchersModule,
   ],
 })
 export class AppModule {}

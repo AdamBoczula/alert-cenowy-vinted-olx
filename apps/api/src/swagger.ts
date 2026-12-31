@@ -47,6 +47,10 @@ export function createOpenApiDocument(app: INestApplication): OpenAPIObject {
       'auth',
       'User registration, login, JWT sessions, and HttpOnly refresh cookie',
     )
+    .addTag(
+      'watchers',
+      'Price alert (watcher) configuration CRUD for authenticated users',
+    )
     .addBearerAuth(
       {
         type: 'http',

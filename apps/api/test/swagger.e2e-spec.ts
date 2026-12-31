@@ -75,6 +75,8 @@ const EXPECTED_PATHS = [
   '/api/auth/register',
   '/api/health',
   '/api/health/ready',
+  '/api/watchers',
+  '/api/watchers/{id}',
 ];
 
 const ORIGINAL_NODE_ENV = process.env.NODE_ENV;
@@ -209,7 +211,7 @@ describe('Swagger / OpenAPI API (e2e)', () => {
       expect(rawJson.length).toBeGreaterThan(0);
     });
 
-    it('exposes a valid OpenAPI 3.x document with all 7 paths and no /api/api/ duplication (REQ-DOCS-01)', () => {
+    it('exposes a valid OpenAPI 3.x document with all 9 paths and no /api/api/ duplication (REQ-DOCS-01)', () => {
       expect(document.openapi).toMatch(/^3\./);
       expect(document.info.title).toBe(SWAGGER_TITLE);
       expect(document.info.version).toBe(SWAGGER_VERSION);
@@ -222,7 +224,7 @@ describe('Swagger / OpenAPI API (e2e)', () => {
 
       const paths = Object.keys(document.paths).sort();
       expect(paths).toEqual(EXPECTED_PATHS);
-      expect(paths).toHaveLength(7);
+      expect(paths).toHaveLength(9);
 
       for (const path of paths) {
         expect(path).not.toContain('/api/api/');

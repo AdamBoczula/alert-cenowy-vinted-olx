@@ -8,10 +8,18 @@ import { ApiError } from '../../lib/api/apiError';
 import { renderWithProviders } from '../../test/renderWithProviders';
 import * as authApi from '../auth/authApi';
 import * as healthApi from '../health/healthApi';
+import * as watchersApi from '../watchers/watchersApi';
 import { DashboardPage } from './DashboardPage';
 
 vi.mock('../auth/authApi', () => ({
   getCurrentUser: vi.fn(),
+}));
+
+vi.mock('../watchers/watchersApi', () => ({
+  listWatchers: vi.fn(),
+  createWatcher: vi.fn(),
+  updateWatcher: vi.fn(),
+  deleteWatcher: vi.fn(),
 }));
 
 vi.mock('../health/healthApi', async (importOriginal) => {
@@ -67,6 +75,8 @@ function renderDashboard(
 describe('DashboardPage', () => {
   beforeEach(() => {
     vi.mocked(authApi.getCurrentUser).mockReset();
+    vi.mocked(watchersApi.listWatchers).mockReset();
+    vi.mocked(watchersApi.listWatchers).mockResolvedValue([]);
     vi.mocked(healthApi.getHealth).mockResolvedValue(healthOk);
     vi.mocked(healthApi.getReadiness).mockResolvedValue({
       state: 'ok',
@@ -79,7 +89,7 @@ describe('DashboardPage', () => {
     });
   });
 
-  it('displays profile from GET /api/auth/me without exposing tokens, alongside health card and watchers placeholder', async () => {
+  it('displays profile from GET /api/auth/me without exposing tokens, alongside health card and watchers module', async () => {
     vi.mocked(authApi.getCurrentUser).mockResolvedValue(userA);
 
     const { container } = renderDashboard();
@@ -92,8 +102,12 @@ describe('DashboardPage', () => {
     expect(await screen.findByText(/lutego 2026/i)).toBeInTheDocument();
     expect(await screen.findByText('OK — system sprawny')).toBeInTheDocument();
     expect(
-      screen.getByText('Twoje alerty / Watchers — wkrótce'),
+      screen.getByRole('heading', { level: 2, name: 'Twoje alerty' }),
     ).toBeInTheDocument();
+    expect(
+      await screen.findByText('Nie masz jeszcze żadnych alertów'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Etap 5 — wkrótce/i)).not.toBeInTheDocument();
 
     expect(container.textContent).not.toContain('super-secret-jwt-token');
     expect(container.textContent).not.toContain('passwordHash');

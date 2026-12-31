@@ -20,7 +20,7 @@
     },
     "register": {
       "title": "Utwórz konto",
-      "subtitle": "Załóż konto, aby przygotować swoje przyszłe alerty cenowe OLX i Vinted.",
+      "subtitle": "Załóż konto, aby tworzyć i zarządzać swoimi alertami cenowymi OLX i Vinted.",
       "passwordHint": "Od {{min}} do {{max}} znaków.",
       "submit": "Utwórz konto",
       "hasAccount": "Masz już konto?",
@@ -43,7 +43,7 @@
   },
   "dashboard": {
     "title": "Panel użytkownika",
-    "subtitle": "Przegląd konta, stanu usług backendowych oraz nadchodzących funkcji Alertu Cenowego.",
+    "subtitle": "Przegląd konta, stanu usług backendowych oraz Twoich alertów cenowych.",
     "profileTitle": "Twój profil",
     "profileLoading": "Ładowanie danych konta...",
     "createdAtLabel": "Data utworzenia konta",
@@ -76,11 +76,120 @@
     }
   },
   "watchers": {
-    "title": "Twoje alerty / Watchers — wkrótce",
-    "descriptionBefore": "Moduł konfiguracji i zarządzania alertami cenowymi powstanie w",
-    "stageHighlight": "Etapie 5",
-    "descriptionAfter": ". W tym miejscu utworzysz reguły monitorowania nowych ogłoszeń oraz zmian cen w serwisach OLX i Vinted.",
-    "badge": "Etap 5 — wkrótce"
+    "title": "Twoje alerty",
+    "subtitle": "Konfiguruj reguły monitorowania nowych ogłoszeń i zmian cen na OLX oraz Vinted.",
+    "addButton": "Dodaj alert",
+    "addFirstButton": "Dodaj pierwszy alert",
+    "loading": "Ładowanie Twoich alertów...",
+    "listLabel": "Lista alertów cenowych",
+    "platforms": {
+      "OLX": "OLX",
+      "VINTED": "Vinted"
+    },
+    "status": {
+      "active": "Aktywny",
+      "paused": "Wstrzymany"
+    },
+    "filters": {
+      "platformLabel": "Platforma",
+      "platformAll": "Wszystkie",
+      "statusLabel": "Status",
+      "statusAll": "Wszystkie",
+      "statusActive": "Aktywne",
+      "statusPaused": "Wstrzymane",
+      "reset": "Wyczyść filtry"
+    },
+    "empty": {
+      "title": "Nie masz jeszcze żadnych alertów",
+      "description": "Dodaj pierwszy alert, aby określić, jakich ofert szukać na OLX lub Vinted.",
+      "filteredTitle": "Brak alertów pasujących do filtrów",
+      "filteredDescription": "Zmień wybrane kryteria filtrowania lub wyczyść filtry, aby zobaczyć wszystkie alerty."
+    },
+    "card": {
+      "modeQueryLabel": "Fraza wyszukiwania",
+      "modeSearchUrlLabel": "Gotowy link wyszukiwania",
+      "priceRangeLabel": "Zakres cen",
+      "priceBoth": "{{min}}–{{max}} zł",
+      "priceMinOnly": "od {{min}} zł",
+      "priceMaxOnly": "do {{max}} zł",
+      "priceAny": "Bez limitu cenowego",
+      "invalidSearchUrlWarning": "Nieprawidłowy lub niedozwolony adres URL (link wyłączony).",
+      "aiThresholdsLabel": "Progi AI",
+      "aiThresholdsValue": "dopasowanie ≥ {{match}}, przegląd ≥ {{review}}",
+      "aiImagesLabel": "Analiza zdjęć",
+      "aiImagesDisabled": "Wyłączona (tylko opis ogłoszenia)",
+      "aiImagesEnabled": "Włączona (opis i zdjęcia)",
+      "aiRequirementsLabel": "Wymagania AI",
+      "toggleLabelActive": "Wstrzymaj alert {{name}}",
+      "toggleLabelPaused": "Wznów alert {{name}}",
+      "editButton": "Edytuj",
+      "deleteButton": "Usuń"
+    },
+    "form": {
+      "createTitle": "Dodaj alert",
+      "editTitle": "Edytuj alert",
+      "createSubtitle": "Określ platformę, sposób wyszukiwania oraz opcjonalne kryteria oceny AI.",
+      "editSubtitle": "Zaktualizuj ustawienia alertu. Zmiana trybu wyszukiwania automatycznie wyczyści pola poprzedniego trybu.",
+      "nameLabel": "Nazwa alertu",
+      "namePlaceholder": "np. iPhone 13 128GB",
+      "platformLabel": "Platforma",
+      "searchModeLabel": "Tryb wyszukiwania",
+      "modeQuery": "Fraza i ceny",
+      "modeSearchUrl": "Gotowy link",
+      "queryLabel": "Fraza wyszukiwania",
+      "queryPlaceholder": "np. iphone 13",
+      "queryHint": "Od {{min}} do {{max}} znaków.",
+      "minPriceLabel": "Cena minimalna (zł)",
+      "minPricePlaceholder": "Opcjonalnie",
+      "maxPriceLabel": "Cena maksymalna (zł)",
+      "maxPricePlaceholder": "Opcjonalnie",
+      "priceHint": "Liczby całkowite od {{min}} do {{max}} zł.",
+      "searchUrlLabel": "Link do wyszukiwania",
+      "searchUrlHint": "Dozwolone wyłącznie adresy HTTPS w domenie {{hosts}}.",
+      "aiSectionTitle": "Ustawienia AI (opcjonalne)",
+      "aiSectionDescription": "Określ zasady oceny ogłoszeń przez AI. Domyślnie analiza zdjęć jest wyłączona, a klasyfikacja opiera się wyłącznie na opisie ogłoszenia.",
+      "aiRequirementsLabel": "Dodatkowe wymagania dla AI",
+      "aiRequirementsPlaceholder": "np. Bez pękniętego ekranu, bateria powyżej 85%",
+      "aiRequirementsHint": "Maksymalnie {{max}} znaków. Puste pole usuwa wymagania.",
+      "aiMatchThresholdLabel": "Próg pewnego dopasowania (0–100)",
+      "aiReviewThresholdLabel": "Próg do ręcznego przeglądu (0–100)",
+      "aiThresholdsHint": "Domyślnie {{match}} / {{review}}. Próg przeglądu nie może przekraczać progu dopasowania.",
+      "aiAnalyzeImagesLabel": "Analizuj zdjęcia ogłoszeń (domyślnie wyłączone)",
+      "aiAnalyzeImagesHint": "Gdy opcja jest wyłączona, klasyfikacja AI analizuje wyłącznie opis ogłoszenia.",
+      "isActiveLabel": "Alert aktywny",
+      "isActiveHint": "Wstrzymane alerty zostają zachowane, ale nie będą sprawdzane.",
+      "cancelButton": "Anuluj",
+      "createSubmit": "Zapisz alert",
+      "editSubmit": "Zapisz zmiany",
+      "closeButtonLabel": "Zamknij okno",
+      "validation": {
+        "nameRequired": "Podaj nazwę alertu.",
+        "nameLength": "Nazwa alertu musi mieć od {{min}} do {{max}} znaków.",
+        "queryRequired": "Podaj frazę wyszukiwania.",
+        "queryLength": "Fraza wyszukiwania musi mieć od {{min}} do {{max}} znaków.",
+        "priceInteger": "Cena musi być nieujemną liczbą całkowitą (maks. {{max}}).",
+        "priceRangeOrder": "Cena minimalna nie może być większa niż cena maksymalna.",
+        "searchUrlRequired": "Wklej gotowy link wyszukiwania HTTPS.",
+        "searchUrlInvalid": "Podaj poprawny link HTTPS w domenie {{hosts}}.",
+        "aiRequirementsMaxLength": "Wymagania AI mogą mieć maksymalnie {{max}} znaków.",
+        "aiThresholdInteger": "Próg AI musi być liczbą całkowitą od {{min}} do {{max}}.",
+        "aiThresholdsOrder": "Próg przeglądu nie może być większy niż próg dopasowania."
+      }
+    },
+    "deleteDialog": {
+      "title": "Usuń alert",
+      "description": "Czy na pewno chcesz trwale usunąć alert „{{name}}”? Tej operacji nie można cofnąć.",
+      "cancelButton": "Anuluj",
+      "confirmButton": "Usuń alert"
+    },
+    "feedback": {
+      "created": "Alert „{{name}}” został utworzony.",
+      "updated": "Alert „{{name}}” został zaktualizowany.",
+      "paused": "Alert „{{name}}” został wstrzymany.",
+      "resumed": "Alert „{{name}}” został wznowiony.",
+      "deleted": "Alert „{{name}}” został usunięty.",
+      "dismiss": "Zamknij komunikat"
+    }
   },
   "notFound": {
     "eyebrow": "Błąd 404",
@@ -98,6 +207,7 @@
     "loginUnauthorized": "Nieprawidłowy adres e-mail lub hasło.",
     "registerConflict": "Konto z podanym adresem e-mail już istnieje.",
     "unauthorized": "Sesja wygasła lub brak uprawnień. Zaloguj się ponownie.",
+    "watcherNotFound": "Nie znaleziono wybranego alertu. Mógł zostać usunięty lub nie należy do Twojego konta.",
     "unexpected": "Wystąpił nieoczekiwany błąd podczas komunikacji z serwerem.",
     "invalidRefreshResponse": "Nieprawidłowa odpowiedź serwera podczas odświeżania sesji.",
     "validation": {
@@ -107,7 +217,24 @@
       "passwordTooShort": "Hasło jest zbyt krótkie.",
       "passwordTooLong": "Hasło jest zbyt długie.",
       "passwordRequired": "Hasło jest wymagane.",
-      "unsupportedField": "Formularz zawiera nieobsługiwane pole."
+      "unsupportedField": "Formularz zawiera nieobsługiwane pole.",
+      "searchModeRequired": "Podaj frazę wyszukiwania albo gotowy link.",
+      "searchModeConflict": "Użyj tylko jednego trybu: frazy wyszukiwania albo gotowego linku.",
+      "priceRangeNotAllowedWithUrl": "Ceny minimalna i maksymalna nie mogą być ustawione razem z gotowym linkiem.",
+      "priceRangeInvalid": "Cena minimalna nie może być większa niż cena maksymalna.",
+      "searchUrlInvalid": "Podaj poprawny link HTTPS w dozwolonej domenie dla wybranej platformy.",
+      "aiThresholdsOrderInvalid": "Próg przeglądu AI nie może być większy niż próg dopasowania.",
+      "watcherNameInvalid": "Nazwa alertu jest nieprawidłowa.",
+      "platformInvalid": "Wybierz poprawną platformę (OLX lub Vinted).",
+      "queryInvalid": "Fraza wyszukiwania jest nieprawidłowa.",
+      "minPriceInvalid": "Cena minimalna musi być nieujemną liczbą całkowitą.",
+      "maxPriceInvalid": "Cena maksymalna musi być nieujemną liczbą całkowitą.",
+      "aiRequirementsInvalid": "Wymagania AI są nieprawidłowe lub przekraczają dozwoloną długość.",
+      "aiMatchThresholdInvalid": "Próg dopasowania AI musi być liczbą całkowitą od 0 do 100.",
+      "aiReviewThresholdInvalid": "Próg przeglądu AI musi być liczbą całkowitą od 0 do 100.",
+      "aiAnalyzeImagesInvalid": "Nieprawidłowa wartość ustawienia analizy zdjęć.",
+      "isActiveInvalid": "Nieprawidłowa wartość statusu aktywności alertu.",
+      "watcherIdInvalid": "Nieprawidłowy identyfikator alertu."
     }
   }
 }

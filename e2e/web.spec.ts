@@ -120,11 +120,15 @@ test.describe('Web frontend E2E flow', () => {
         name: 'Alerty cenowe',
       });
       await expect(
-        watchersSection.getByRole('heading', {
-          name: /Twoje alerty \/ Watchers/i,
-        }),
+        watchersSection.getByRole('heading', { name: 'Twoje alerty' }),
       ).toBeVisible();
-      await expect(watchersSection.getByText(/Etap 5/i)).toBeVisible();
+      await expect(
+        watchersSection.getByRole('button', { name: 'Dodaj alert' }),
+      ).toBeVisible();
+      await expect(
+        watchersSection.getByText('Nie masz jeszcze żadnych alertów'),
+      ).toBeVisible();
+      await expect(page.getByText(/Etap 5/i)).toHaveCount(0);
 
       // 3. Verify browser storage security and HttpOnly cookie attributes
       const assertNoSessionInWebStorage = async (): Promise<void> => {

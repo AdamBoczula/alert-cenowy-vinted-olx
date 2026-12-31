@@ -37,3 +37,4 @@ npm run lint && npm run format:check && npm run build && npm run test:unit
 - Nie edytuj frontendu (`apps/web/`), chyba że zadanie wyraźnie tego wymaga.
 - Nie commituj ani nie pushuj do Git — zostaw czysty diff do review i raportuj zmienione pliki oraz wynik uruchomionych komend.
 - Zero sekretów w kodzie i brak obchodzenia CAPTCHA/anty-botów.
+- Kod, identyfikatory, **wszystkie komentarze w kodzie źródłowym** (`//`, `/* */`, JSDoc) oraz opisy Swagger/OpenAPI pisz wyłącznie **po angielsku**.

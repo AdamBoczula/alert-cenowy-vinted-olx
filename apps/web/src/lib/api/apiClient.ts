@@ -51,6 +51,15 @@ export interface ApiClient {
     body?: unknown,
     options?: Omit<ApiRequestOptions, 'method' | 'body'>,
   ) => Promise<T>;
+  patch: <T>(
+    path: string,
+    body?: unknown,
+    options?: Omit<ApiRequestOptions, 'method' | 'body'>,
+  ) => Promise<T>;
+  delete: <T>(
+    path: string,
+    options?: Omit<ApiRequestOptions, 'method' | 'body'>,
+  ) => Promise<T>;
 }
 
 function normalizeBaseUrl(rawBaseUrl: string): string {
@@ -315,6 +324,23 @@ export function createApiClient(config: ApiClientConfig = {}): ApiClient {
         { ...options, method: 'POST', body },
         false,
       );
+    },
+    patch<T>(
+      path: string,
+      body?: unknown,
+      options: Omit<ApiRequestOptions, 'method' | 'body'> = {},
+    ) {
+      return executeRequest<T>(
+        path,
+        { ...options, method: 'PATCH', body },
+        false,
+      );
+    },
+    delete<T>(
+      path: string,
+      options: Omit<ApiRequestOptions, 'method' | 'body'> = {},
+    ) {
+      return executeRequest<T>(path, { ...options, method: 'DELETE' }, false);
     },
   };
 }

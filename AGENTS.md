@@ -3,7 +3,7 @@
 ## 1. Cel i styl pracy
 
 - Projekt powstaje **krok po kroku** zgodnie z [ROADMAP.md](./ROADMAP.md), z naciskiem na naukę i zrozumienie decyzji architektonicznych.
-- Komunikacja, dokumentacja OpenSpec i komentarze architektoniczne prowadzimy **po polsku**; kod, identyfikatory, nazwy plików oraz **wszystkie opisy i dokumentacja Swagger / OpenAPI** (tytuły, tagi, `@ApiOperation`, `@ApiProperty`, opisy odpowiedzi, nagłówków i schematów) pozostają **po angielsku**.
+- Komunikacja na czacie, dokumentacja OpenSpec oraz teksty UI dla użytkownika (`apps/web/src/i18n/locales/pl.json`) prowadzimy **po polsku**; kod, **wszystkie komentarze w kodzie źródłowym** (`//`, `/* */`, JSDoc), identyfikatory, nazwy plików oraz **wszystkie opisy i dokumentacja Swagger / OpenAPI** (tytuły, tagi, `@ApiOperation`, `@ApiProperty`, opisy odpowiedzi, nagłówków i schematów) muszą być wyłącznie **po angielsku**.
 - Każda większa zmiana funkcjonalna przechodzi przez proces **OpenSpec** w `openspec/changes/<change-name>/`.
 
 ## 2. Architektura docelowa

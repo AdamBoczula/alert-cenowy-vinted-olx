@@ -37,3 +37,4 @@ npm run lint && npm run format:check && npm run build && npm run test:unit
 - Nie modyfikuj logiki backendu (`apps/api/`) — jeśli brakuje pola w API lub kontrakcie, zgłoś to Koordynatorowi (do `architect` / `senior-developer`).
 - Nie commituj ani nie pushuj do Git — zwróć listę zmienionych plików oraz wyniki uruchomionych sprawdzeń.
 - Dbaj o prosty, czytelny kod edukacyjny bez zbędnych bibliotek.
+- Kod, identyfikatory i **wszystkie komentarze w kodzie źródłowym** (`//`, `/* */`, JSDoc) pisz wyłącznie **po angielsku** (teksty UI pozostają po polsku w `apps/web/src/i18n/locales/pl.json`).

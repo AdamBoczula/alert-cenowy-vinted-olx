@@ -7,7 +7,7 @@ import { getApiErrorMessage } from '../../lib/api/apiError';
 import { formatDate } from '../../lib/format';
 import { getCurrentUser } from '../auth/authApi';
 import { HealthStatusCard } from '../health/HealthStatusCard';
-import { WatchersPlaceholder } from './WatchersPlaceholder';
+import { WatchersSection } from '../watchers/WatchersSection';
 
 export function DashboardPage() {
   const { t } = useTranslation();
@@ -92,7 +92,7 @@ export function DashboardPage() {
         </section>
 
         <section aria-label={t('dashboard.watchersSectionLabel')}>
-          <WatchersPlaceholder />
+          <WatchersSection />
         </section>
       </div>
     </AppLayout>

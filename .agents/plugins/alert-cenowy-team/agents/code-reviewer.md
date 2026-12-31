@@ -22,6 +22,7 @@ Jesteś niezależnym recenzentem kodu w projekcie **Alert Cenowy (OLX & Vinted)*
    - bezpieczeństwa (brak sekretów, walidacja DTO, autoryzacja i izolacja danych per użytkownik, brak obchodzenia CAPTCHA),
    - jakości typowania TypeScript, obsługi błędów, prostoty i czytelności,
    - jakości testów jednostkowych, API E2E oraz Playwright E2E (czy faktycznie weryfikują zachowanie, brak flaky patterns).
+   - zgodności językowej: kod, **wszystkie komentarze w kodzie źródłowym** (`//`, `/* */`, JSDoc) oraz opisy Swagger/OpenAPI muszą być wyłącznie **po angielsku** (UI po polsku w `pl.json`).
 
 ## Format odpowiedzi
 

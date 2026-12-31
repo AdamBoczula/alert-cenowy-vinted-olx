@@ -422,4 +422,71 @@ describe('createApiClient', () => {
       expect((error as ApiError).data).toEqual(readinessBody);
     }
   });
+
+  it('sends PATCH requests with JSON body, Bearer token, and supports single-flight refresh on 401', async () => {
+    const refreshed = createSession('token-new');
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockImplementation((input, init) => {
+        const url = getRequestUrl(input);
+        const authHeader = (init?.headers as Record<string, string>)
+          ?.Authorization;
+
+        if (url === '/api/auth/refresh') {
+          return Promise.resolve(jsonResponse(refreshed, 200));
+        }
+        if (authHeader === 'Bearer token-new') {
+          return Promise.resolve(
+            jsonResponse({ id: 'w-1', isActive: false }, 200),
+          );
+        }
+        return Promise.resolve(
+          jsonResponse({ statusCode: 401, message: 'Expired' }, 401),
+        );
+      });
+
+    const client = createApiClient({ fetchImpl: fetchMock });
+    const { bridge } = createBridge('token-old');
+    client.setAuthBridge(bridge);
+
+    const result = await client.patch<{ id: string; isActive: boolean }>(
+      '/api/watchers/w-1',
+      { isActive: false },
+    );
+
+    expect(result).toEqual({ id: 'w-1', isActive: false });
+    const patchCalls = fetchMock.mock.calls.filter(
+      ([url]) => url === '/api/watchers/w-1',
+    );
+    expect(patchCalls).toHaveLength(2);
+    expect(patchCalls[0][1]?.method).toBe('PATCH');
+    expect(patchCalls[0][1]?.body).toBe(JSON.stringify({ isActive: false }));
+    expect(patchCalls[1][1]?.headers).toMatchObject({
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer token-new',
+    });
+  });
+
+  it('sends DELETE requests, returns undefined for 204 No Content, and attaches Bearer token', async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+
+    const client = createApiClient({ fetchImpl: fetchMock });
+    const { bridge } = createBridge('token-delete');
+    client.setAuthBridge(bridge);
+
+    const result = await client.delete<void>('/api/watchers/w-42');
+
+    expect(result).toBeUndefined();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(url).toBe('/api/watchers/w-42');
+    expect(init?.method).toBe('DELETE');
+    expect(init?.credentials).toBe('include');
+    expect(init?.headers).toMatchObject({
+      Accept: 'application/json',
+      Authorization: 'Bearer token-delete',
+    });
+  });
 });

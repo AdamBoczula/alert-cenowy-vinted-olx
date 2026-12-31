@@ -22,7 +22,7 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
   - Inicjalizacja Prisma ORM, pierwsze modele danych, migracje oraz `PrismaService` w NestJS.
   - *Czego się nauczysz:* modelowanie relacyjne, migracje bazy danych i praca z ORM w NestJS.
 
-- [ ] **Etap 4: Autentykacja — logowanie i tokeny JWT**
+- [x] **Etap 4: Autentykacja — logowanie i tokeny JWT**
   - Rejestracja i logowanie użytkownika, bezpieczne hashowanie haseł (`argon2` / `bcrypt`).
   - Wydawanie i weryfikacja tokenów JWT (access / refresh), `AuthGuard` i własny dekorator `@CurrentUser()`.
   - *Czego się nauczysz:* bezpieczeństwo API, mechanizm JWT, Guardy i dekoratory w NestJS.
@@ -37,7 +37,7 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
   - Inicjalizacja oddzielnej aplikacji frontendowej (`apps/web/`) w monorepo ze współdzieleniem typów z `@alert-cenowy/shared` (dualny build CJS+ESM), `apiClient` z *single-flight refresh* i `sessionEpoch`, `AuthProvider` w pamięci RAM, proxy `/api` w Vite, podpięciem do `npm run guardrails` oraz pełnym MVP ekranów (`/login`, `/register`, Dashboard `/` z `/api/auth/me`, statusem `/api/health` + `/ready`, placeholderem *Watchers* i `404`).
   - *Czego się nauczysz:* dobór stosu frontendowego pod potrzeby projektu, organizacja oddzielnego frontendu w monorepo i integracja z REST API (same-origin proxy + `HttpOnly` cookie + JWT).
 
-- [ ] **Etap 5: Kontekst użytkownika i konfiguracja alertów (Watchers)**
+- [x] **Etap 5: Kontekst użytkownika i konfiguracja alertów (Watchers)**
   - CRUD wyszukiwań przypisanych do zalogowanego użytkownika (fraza + cena min/max lub gotowy link OLX/Vinted + tekstowe wymagania dla AI + progi pewności i przełącznik zdjęć).
   - Walidacja danych wejściowych (DTO + `class-validator`).
   - *Czego się nauczysz:* izolacja danych per użytkownik (podejście multi-tenant), projektowanie REST API i walidacja DTO.
@@ -55,6 +55,7 @@ Mapa drogowa realizowana **krok po kroku**, z naciskiem na naukę i zrozumienie 
 - [ ] **Etap 8: Wyszukiwanie ofert, klasyfikacja AI (Gemini Decisions) i historia cen**
   - Orkiestrator sprawdzania ofert (`CheckerService`), deduplikacja ogłoszeń, historia cen i wykrywanie obniżek.
   - Integracja z `gemini-decision-2` (3 pytania `noul`, podział na kubełki: *Pasuje* / *Do sprawdzenia* / *Odrzucone*, tryb fallback bez klucza API).
+  - *Decyzja architektoniczna użytkownika:* sprawdzanie pewności AI musi być wykonywane przez **odseparowanego agenta**, który nie zna drogi rozumowania agenta generującego opis/analizę; domyślnie klasyfikacja opiera się wyłącznie na opisie (analiza zdjęć wyłączona domyślnie).
   - Prosty frontend w Tailwind CSS do przeglądania wyników i ręcznego uruchamiania „Sprawdź”.
   - *Czego się nauczysz:* produkcyjna integracja z AI SDK, kontrola współbieżności i projektowanie pipeline'u przetwarzania danych.
 

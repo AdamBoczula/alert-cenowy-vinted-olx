@@ -1,7 +1,8 @@
 import type { ApiErrorResponse } from '@alert-cenowy/shared';
 import { i18n } from '../../i18n';
 
-export type ApiErrorContext = 'login' | 'register' | 'health' | 'default';
+export type ApiErrorContext =
+  'login' | 'register' | 'health' | 'watchers' | 'default';
 
 export interface ApiErrorOptions {
   statusCode: number;
@@ -127,6 +128,40 @@ export function parseApiErrorResponse(
 function mapValidationMessageToPolish(message: string): string | null {
   const normalized = message.toLowerCase();
 
+  // Cross-field watcher state errors
+  if (normalized.includes('either query or searchurl must be provided')) {
+    return i18n.t('errors.validation.searchModeRequired');
+  }
+  if (normalized.includes('provide either query or searchurl, not both')) {
+    return i18n.t('errors.validation.searchModeConflict');
+  }
+  if (
+    normalized.includes(
+      'minprice and maxprice are not allowed when searchurl is provided',
+    )
+  ) {
+    return i18n.t('errors.validation.priceRangeNotAllowedWithUrl');
+  }
+  if (normalized.includes('minprice must be less than or equal to maxprice')) {
+    return i18n.t('errors.validation.priceRangeInvalid');
+  }
+  if (
+    normalized.includes('searchurl must be a valid https url') ||
+    normalized.includes('searchurl must be longer than or equal to') ||
+    normalized.includes('searchurl must be shorter than or equal to') ||
+    normalized.includes('searchurl must be a string')
+  ) {
+    return i18n.t('errors.validation.searchUrlInvalid');
+  }
+  if (
+    normalized.includes(
+      'aireviewthreshold must be less than or equal to aimatchthreshold',
+    )
+  ) {
+    return i18n.t('errors.validation.aiThresholdsOrderInvalid');
+  }
+
+  // Auth validation errors
   if (normalized.includes('email must be an email')) {
     return i18n.t('errors.validation.emailInvalid');
   }
@@ -145,8 +180,43 @@ function mapValidationMessageToPolish(message: string): string | null {
   if (normalized.includes('password should not be empty')) {
     return i18n.t('errors.validation.passwordRequired');
   }
+
+  // Watcher field-level DTO validation errors
   if (normalized.includes('should not exist')) {
     return i18n.t('errors.validation.unsupportedField');
+  }
+  if (normalized.startsWith('name ') || normalized.includes('watcher name')) {
+    return i18n.t('errors.validation.watcherNameInvalid');
+  }
+  if (normalized.startsWith('platform ')) {
+    return i18n.t('errors.validation.platformInvalid');
+  }
+  if (normalized.startsWith('query ')) {
+    return i18n.t('errors.validation.queryInvalid');
+  }
+  if (normalized.startsWith('minprice ')) {
+    return i18n.t('errors.validation.minPriceInvalid');
+  }
+  if (normalized.startsWith('maxprice ')) {
+    return i18n.t('errors.validation.maxPriceInvalid');
+  }
+  if (normalized.startsWith('airequirements ')) {
+    return i18n.t('errors.validation.aiRequirementsInvalid');
+  }
+  if (normalized.startsWith('aimatchthreshold ')) {
+    return i18n.t('errors.validation.aiMatchThresholdInvalid');
+  }
+  if (normalized.startsWith('aireviewthreshold ')) {
+    return i18n.t('errors.validation.aiReviewThresholdInvalid');
+  }
+  if (normalized.startsWith('aianalyzeimages ')) {
+    return i18n.t('errors.validation.aiAnalyzeImagesInvalid');
+  }
+  if (normalized.startsWith('isactive ')) {
+    return i18n.t('errors.validation.isActiveInvalid');
+  }
+  if (normalized.includes('uuid is expected')) {
+    return i18n.t('errors.validation.watcherIdInvalid');
   }
 
   return null;
@@ -181,6 +251,10 @@ export function getApiErrorMessages(
 
   if (error.statusCode === 401 && context === 'login') {
     return [i18n.t('errors.loginUnauthorized')];
+  }
+
+  if (error.statusCode === 404 && context === 'watchers') {
+    return [i18n.t('errors.watcherNotFound')];
   }
 
   if (error.statusCode === 409 && context === 'register') {
